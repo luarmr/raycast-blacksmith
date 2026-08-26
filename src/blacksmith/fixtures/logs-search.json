@@ -1,0 +1,30 @@
+{
+  "matches": [
+    {
+      "message": "Error: connect ECONNREFUSED 127.0.0.1:5432 — connection refused localhost:5432",
+      "repo": "example-org/api",
+      "workflow": "pr-tests.yml",
+      "job_name": "Web UI Tests",
+      "step_name": "Run tests",
+      "branch": "main",
+      "level": "error",
+      "timestamp": "2026-08-24T17:28:11Z",
+      "job_id": 12345678,
+      "job_url": "https://github.com/example-org/api/actions/runs/111/job/12345678"
+    },
+    {
+      "message": "psql: error: connection refused",
+      "repo": "example-org/backend",
+      "workflow": "integration.yml",
+      "job_name": "Integration Tests",
+      "step_name": "Start database",
+      "branch": "pr-8421",
+      "level": "error",
+      "timestamp": "2026-08-24T16:02:47Z",
+      "job_id": 12345900,
+      "job_url": "https://github.com/example-org/backend/actions/runs/119/job/12345900",
+      "pr": 8421
+    }
+  ],
+  "next_cursor": null
+}

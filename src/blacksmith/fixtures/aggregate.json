@@ -1,0 +1,18 @@
+{
+  "aggregates": [
+    {
+      "repo": "example-org/api",
+      "workflow": "pr-tests.yml",
+      "job_name": "Web UI Tests / ui-test-shard",
+      "runner_label": "blacksmith-16vcpu-ubuntu-2204",
+      "runs": 4403,
+      "cpu_avg_pct": 31,
+      "cpu_p95_pct": 38,
+      "mem_peak_p95_pct": 42,
+      "oom_total": 0,
+      "duration_p50_seconds": 363,
+      "duration_p90_seconds": 512,
+      "billable_minutes": 33380
+    }
+  ]
+}

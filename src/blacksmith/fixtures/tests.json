@@ -1,0 +1,7 @@
+{
+  "tests": [
+    { "name": "test_permissions", "duration_seconds": 16.2, "status": "passed", "suite": "tests/permissions" },
+    { "name": "test_large_dataset_import", "duration_seconds": 28.4, "status": "passed", "suite": "tests/imports" },
+    { "name": "test_project_duplication", "duration_ms": 19700, "status": "failed", "suite": "tests/projects" }
+  ]
+}

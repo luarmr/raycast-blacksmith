@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "job_id": 12345678,
+      "job_name": "Web UI Tests",
+      "repo": "example-org/api",
+      "workflow": "pr-tests.yml",
+      "runner_label": "blacksmith-16vcpu-ubuntu-2204",
+      "conclusion": "failure",
+      "duration_seconds": 522,
+      "billable_minutes": 9,
+      "job_url": "https://github.com/example-org/api/actions/runs/111/job/12345678",
+      "completed_at": "2026-08-24T17:30:00Z",
+      "started_at": "2026-08-24T17:21:18Z",
+      "branch": "main"
+    },
+    {
+      "job_id": 12345679,
+      "job_name": "Backend Tests",
+      "repo": "example-org/api",
+      "workflow": "tests.yml",
+      "runner_label": "blacksmith-8vcpu-ubuntu-2204",
+      "conclusion": "success",
+      "duration_seconds": 256,
+      "billable_minutes": 5,
+      "job_url": "https://github.com/example-org/api/actions/runs/112/job/12345679",
+      "completed_at": "2026-08-24T17:26:00Z",
+      "started_at": "2026-08-24T17:21:44Z",
+      "branch": "feature/login"
+    }
+  ],
+  "next_cursor": "eyJvZmZzZXQiOjUwfQ=="
+}

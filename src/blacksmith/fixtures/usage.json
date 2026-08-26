@@ -1,0 +1,13 @@
+{
+  "total": {
+    "jobs": 18240,
+    "billable_minutes": 71230,
+    "runtime_minutes": 92412,
+    "estimated_cost": 8493
+  },
+  "breakdown": [
+    { "key": "example-org/backend", "jobs": 8100, "billable_minutes": 31240, "estimated_cost": 3124 },
+    { "key": "example-org/frontend", "jobs": 6200, "billable_minutes": 28410, "estimated_cost": 2841 },
+    { "key": "example-org/mobile", "jobs": 3940, "billable_minutes": 11580, "estimated_cost": 1302 }
+  ]
+}
