@@ -180,6 +180,8 @@ function LogMatchItem({ org, match }: { org: string; match: LogMatch }) {
         <ActionPanel>
           <Action.Push title="View Match" icon={Icon.Eye} target={<LogMatchDetail org={org} match={match} />} />
           {job && <JobActions org={org} job={job} />}
+          {/* A match can carry a job URL without the job id JobActions needs. */}
+          {!job && match.jobUrl && <Action.OpenInBrowser title="Open GitHub Job" url={match.jobUrl} />}
           <Action.CopyToClipboard title="Copy Log Line" content={match.message} />
         </ActionPanel>
       }
@@ -210,6 +212,7 @@ function LogMatchDetail({ org, match }: { org: string; match: LogMatch }) {
       actions={
         <ActionPanel>
           {job && <JobActions org={org} job={job} />}
+          {!job && match.jobUrl && <Action.OpenInBrowser title="Open GitHub Job" url={match.jobUrl} />}
           <Action.CopyToClipboard title="Copy Log Line" content={match.message} />
         </ActionPanel>
       }

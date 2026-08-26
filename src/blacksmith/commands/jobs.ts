@@ -1,9 +1,5 @@
 import { flagsToArgs, runBlacksmith, runBlacksmithRaw } from "../client";
-import { AnalysisPeriod, jobsSince } from "../periods";
-import { JobAggregate, normalizeAggregate } from "../schemas/aggregate";
 import { JobListPage, normalizeJobList } from "../schemas/job";
-import { normalizeRightsize, RightsizeRecommendation } from "../schemas/rightsize";
-import { normalizeSamples, RepresentativeRun, SampleAxis } from "../schemas/sample";
 import { JobStats, normalizeStats } from "../schemas/stats";
 import { normalizeSteps, normalizeTests, TestTiming, WorkflowStep } from "../schemas/tests";
 
@@ -36,86 +32,6 @@ export async function listJobs(params: JobListParams): Promise<JobListPage> {
   ];
   const root = await runBlacksmith(args, { org: params.org });
   return normalizeJobList(root);
-}
-
-export interface RightsizeParams {
-  org: string;
-  period: AnalysisPeriod;
-  repo?: string;
-  workflow?: string;
-  jobName?: string;
-  runnerLabel?: string;
-}
-
-export async function getRightsizeRecommendations(params: RightsizeParams): Promise<RightsizeRecommendation[]> {
-  const args = [
-    "jobs",
-    "diagnose",
-    "rightsize",
-    ...flagsToArgs({
-      since: jobsSince(params.period),
-      repo: params.repo,
-      workflow: params.workflow,
-      "job-name": params.jobName,
-      "runner-label": params.runnerLabel,
-    }),
-  ];
-  const root = await runBlacksmith(args, { org: params.org, timeoutMs: 90_000 });
-  return normalizeRightsize(root);
-}
-
-export interface AggregateParams {
-  org: string;
-  period: AnalysisPeriod;
-  repo?: string;
-  workflow?: string;
-  jobName?: string;
-  runnerLabel?: string;
-  groupBy?: string;
-}
-
-export async function aggregateJobs(params: AggregateParams): Promise<JobAggregate[]> {
-  const args = [
-    "jobs",
-    "aggregate",
-    ...flagsToArgs({
-      since: jobsSince(params.period),
-      repo: params.repo,
-      workflow: params.workflow,
-      "job-name": params.jobName,
-      "runner-label": params.runnerLabel,
-      "group-by": params.groupBy,
-    }),
-  ];
-  const root = await runBlacksmith(args, { org: params.org, timeoutMs: 90_000 });
-  return normalizeAggregate(root);
-}
-
-export interface SampleParams {
-  org: string;
-  axis: SampleAxis;
-  period?: AnalysisPeriod;
-  repo?: string;
-  workflow?: string;
-  jobName?: string;
-  runnerLabel?: string;
-}
-
-export async function sampleJobs(params: SampleParams): Promise<RepresentativeRun[]> {
-  const args = [
-    "jobs",
-    "sample",
-    ...flagsToArgs({
-      axis: params.axis,
-      since: params.period ? jobsSince(params.period) : undefined,
-      repo: params.repo,
-      workflow: params.workflow,
-      "job-name": params.jobName,
-      "runner-label": params.runnerLabel,
-    }),
-  ];
-  const root = await runBlacksmith(args, { org: params.org, timeoutMs: 90_000 });
-  return normalizeSamples(root);
 }
 
 export async function getJobStats(org: string, jobId: string): Promise<JobStats> {

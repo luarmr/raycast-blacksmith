@@ -1,20 +1,12 @@
 import { describe, expect, it } from "vitest";
-import aggregateFixture from "../fixtures/aggregate.json";
 import jobsListFixture from "../fixtures/jobs-list.json";
 import logsSearchFixture from "../fixtures/logs-search.json";
-import rightsizeFixture from "../fixtures/rightsize.json";
-import runnersFixture from "../fixtures/runners-catalog.json";
-import sampleFixture from "../fixtures/sample.json";
 import statsFixture from "../fixtures/stats.json";
 import stepsFixture from "../fixtures/steps.json";
 import testsFixture from "../fixtures/tests.json";
 import usageFixture from "../fixtures/usage.json";
-import { normalizeAggregate } from "../schemas/aggregate";
 import { normalizeJobList } from "../schemas/job";
 import { normalizeLogSearch, sameCursor } from "../schemas/log";
-import { normalizeRightsize } from "../schemas/rightsize";
-import { normalizeRunnerCatalog } from "../schemas/runner";
-import { normalizeSamples } from "../schemas/sample";
 import { normalizeStats } from "../schemas/stats";
 import { normalizeSteps, normalizeTests } from "../schemas/tests";
 import { normalizeUsage } from "../schemas/usage";
@@ -67,42 +59,6 @@ describe("normalizeJobList", () => {
   });
 });
 
-describe("normalizeRightsize", () => {
-  const recommendations = normalizeRightsize(rightsizeFixture);
-
-  it("normalizes scale-down recommendations with metrics", () => {
-    expect(recommendations[0]).toMatchObject({
-      jobName: "Web UI Tests / ui-test-shard",
-      direction: "scale_down",
-      confidence: "high",
-      estimatedMonthlySavings: 518,
-      runs: 4403,
-      cpuAvgPct: 31,
-      cpuP95Pct: 38,
-      oomEvents: 0,
-    });
-  });
-
-  it("normalizes scale-up recommendations", () => {
-    expect(recommendations[1]).toMatchObject({ direction: "scale_up", confidence: "medium" });
-  });
-
-  it("treats a missing recommended runner as correctly sized", () => {
-    expect(recommendations[2].direction).toBe("correctly_sized");
-  });
-
-  it("infers direction from vCPU counts when the CLI omits it", () => {
-    const [inferred] = normalizeRightsize([
-      {
-        job_name: "Inferred",
-        current_runner: "blacksmith-16vcpu-ubuntu-2204",
-        recommended_runner: "blacksmith-8vcpu-ubuntu-2204",
-      },
-    ]);
-    expect(inferred.direction).toBe("scale_down");
-  });
-});
-
 describe("normalizeUsage", () => {
   it("normalizes totals and the dimension-keyed breakdown", () => {
     const usage = normalizeUsage(usageFixture);
@@ -131,78 +87,6 @@ describe("normalizeUsage", () => {
     });
     expect(usage.totals).toMatchObject({ jobs: 10, estimatedCost: 30 });
     expect(usage.breakdown[0]).toMatchObject({ key: "example-org/api", estimatedCost: 30 });
-  });
-});
-
-describe("normalizeRunnerCatalog", () => {
-  it("normalizes SKU metadata", () => {
-    const catalog = normalizeRunnerCatalog(runnersFixture);
-    expect(catalog).toHaveLength(3);
-    expect(catalog[2]).toEqual({
-      label: "blacksmith-16vcpu-ubuntu-2204",
-      vcpus: 16,
-      memoryGb: 64,
-      architecture: "x64",
-      os: "ubuntu-22.04",
-      costPerMinute: 0.0128,
-    });
-  });
-});
-
-describe("normalizeAggregate", () => {
-  it("normalizes cross-run metrics, taking p50 as typical and p95 as tail", () => {
-    const [row] = normalizeAggregate(aggregateFixture);
-    expect(row).toMatchObject({
-      repo: "example-org/api",
-      workflow: "pr-tests",
-      jobName: "Web UI Tests / ui-test-shard",
-      runnerLabel: "blacksmith-16vcpu-ubuntu-2204",
-      runs: 4403,
-      cpuAvgPct: 31,
-      cpuP95Pct: 38,
-      memPeakP95Pct: 42,
-      oomTotal: 0,
-      durationP50Seconds: 363,
-      durationP95Seconds: 512,
-      billableMinutes: 33380,
-    });
-  });
-
-  it("still reads flat metric names without percentile suffixes", () => {
-    const [row] = normalizeAggregate({
-      aggregates: [
-        {
-          repo: "example-org/api",
-          job_name: "Backend Tests",
-          runs: 12,
-          cpu_avg_pct: 31,
-          cpu_p95_pct: 38,
-          mem_peak_p95_pct: 42,
-          duration_p50_seconds: 363,
-          billable_minutes: 90,
-        },
-      ],
-    });
-    expect(row).toMatchObject({
-      repo: "example-org/api",
-      runs: 12,
-      cpuAvgPct: 31,
-      cpuP95Pct: 38,
-      memPeakP95Pct: 42,
-      durationP50Seconds: 363,
-      billableMinutes: 90,
-    });
-  });
-});
-
-describe("normalizeSamples", () => {
-  it("normalizes representative runs with nested jobs", () => {
-    const samples = normalizeSamples(sampleFixture);
-    expect(samples).toHaveLength(3);
-    expect(samples[1].percentile).toBe("p50");
-    expect(samples[1].value).toBe(363);
-    expect(samples[1].job?.jobId).toBe("22345602");
-    expect(samples[1].jobUrl).toContain("job/22345602");
   });
 });
 

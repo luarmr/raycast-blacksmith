@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jobsSince, usageSince } from "../periods";
+import { usageSince } from "../periods";
 import { formatDuration, formatMemory, formatMoney, formatPercent, formatTimestamp } from "../../utils/format";
 
 describe("formatDuration", () => {
@@ -62,10 +62,5 @@ describe("formatTimestamp", () => {
 describe("period compatibility", () => {
   it("usage passes analysis periods through", () => {
     expect(usageSince("90d")).toBe("90d");
-  });
-
-  it("jobs commands clamp 90d to 30d", () => {
-    expect(jobsSince("90d")).toBe("30d");
-    expect(jobsSince("7d")).toBe("7d");
   });
 });

@@ -3,11 +3,8 @@
  *
  * Not every Blacksmith command accepts every relative window:
  * - `usage`:      24h, 7d, 30d, 90d
- * - `jobs *`:     24h, 7d, 14d, 30d
+ * - `jobs list`:  24h, 7d, 14d, 30d
  * - `logs *`:     1h, 6h, 24h, 7d, 14d, 30d
- *
- * The integration layer clamps the user's analysis period to the nearest
- * window each command supports rather than assuming they all match.
  */
 
 export type AnalysisPeriod = "24h" | "7d" | "30d" | "90d";
@@ -35,11 +32,6 @@ export const DEFAULT_LOG_PERIOD: LogPeriod = "24h";
 /** `usage` supports the full analysis-range set. */
 export function usageSince(period: AnalysisPeriod): string {
   return period;
-}
-
-/** `jobs` commands cap out at 30d. */
-export function jobsSince(period: AnalysisPeriod): string {
-  return period === "90d" ? "30d" : period;
 }
 
 export function periodLabel(period: AnalysisPeriod): string {

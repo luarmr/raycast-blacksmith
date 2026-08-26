@@ -3,17 +3,11 @@
 Sanitized JSON examples of Blacksmith CLI output, used by the unit tests for
 the normalizers in `../schemas/`.
 
-These were synthesized from the fields documented at
-https://docs.blacksmith.sh/blacksmith-cli/ — when you have the CLI installed
-and authenticated, refresh them from real (sanitized) output, e.g.:
+To refresh them from real (sanitized) CLI output:
 
 ```bash
 blacksmith jobs list --since 24h --limit 3 --format json > jobs-list.json
-blacksmith jobs diagnose rightsize --since 30d --format json > rightsize.json
 blacksmith usage --since 30d --format json > usage.json
-blacksmith runners catalog --format json > runners-catalog.json
-blacksmith jobs aggregate --since 14d --format json > aggregate.json
-blacksmith jobs sample --workflow ci.yml --axis duration --format json > sample.json
 blacksmith jobs stats <job_id> --format json > stats.json
 blacksmith jobs tests <job_id> --format json > tests.json
 blacksmith jobs steps <job_id> --format json > steps.json
