@@ -60,6 +60,45 @@ export function payloadArray(root: unknown, keys: string[]): Json[] {
   return [];
 }
 
+/**
+ * Rows for a report breakdown. `usage` and `usage storage` nest them under
+ * `breakdowns` keyed by dimension (e.g. {"breakdowns": {"repo": [...]}}),
+ * while flatter shapes put a plain array under `breakdown` or `rows`.
+ * `fallbackKeys` names top-level arrays to use when no breakdown was requested.
+ */
+export function breakdownRows(record: Json, fallbackKeys: string[] = []): Json[] {
+  const source = record["breakdown"] ?? record["breakdowns"] ?? record["rows"];
+  if (Array.isArray(source)) return payloadArray(source, []);
+
+  const grouped = asRecord(source);
+  if (grouped) {
+    const rows = Object.values(grouped).flatMap((value) => payloadArray(value, []));
+    if (rows.length > 0) return rows;
+  }
+
+  for (const key of fallbackKeys) {
+    const rows = payloadArray(record[key], []);
+    if (rows.length > 0) return rows;
+  }
+  return [];
+}
+
+/**
+ * Page-based pagination metadata. The cache and stickydisk endpoints use
+ * `--page`/`--per-page` rather than the cursors the job and log endpoints use.
+ */
+export function pageInfo(root: unknown): { hasMore: boolean; total?: number } {
+  const pagination = rec(asRecord(root), ["pagination", "page_info", "meta"]);
+  const total = num(pagination, ["total", "total_count"]);
+
+  const flag = pagination?.["has_more_pages"] ?? pagination?.["has_more"];
+  if (typeof flag === "boolean") return { hasMore: flag, total };
+
+  const current = num(pagination, ["current_page", "page"]);
+  const last = num(pagination, ["last_page", "total_pages"]);
+  return { hasMore: current !== undefined && last !== undefined && current < last, total };
+}
+
 /** Pagination cursor, wherever the CLI decides to put it. */
 export function nextCursor(root: unknown): string | undefined {
   const record = asRecord(root);

@@ -124,7 +124,7 @@ export function RecommendationDetail({
             text={formatPercent(aggregate?.memPeakP95Pct ?? rec.memPeakPct)}
           />
           <Detail.Metadata.Label title="Duration p50" text={formatDuration(aggregate?.durationP50Seconds)} />
-          <Detail.Metadata.Label title="Duration p90" text={formatDuration(aggregate?.durationP90Seconds)} />
+          <Detail.Metadata.Label title="Duration p95" text={formatDuration(aggregate?.durationP95Seconds)} />
           <Detail.Metadata.Label title="OOM Events" text={formatCount(aggregate?.oomTotal ?? rec.oomEvents ?? 0)} />
         </Detail.Metadata>
       }

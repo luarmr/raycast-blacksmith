@@ -14,6 +14,11 @@ export interface RunOptions {
   timeoutMs?: number;
   /** Set false for commands whose output is plain text (e.g. jobs logs). */
   json?: boolean;
+  /**
+   * Some commands (notably `auth status`) print their human-readable report on
+   * stderr and still exit 0. Set true to read stderr when stdout is empty.
+   */
+  allowStderrOutput?: boolean;
 }
 
 /**
@@ -38,8 +43,13 @@ interface ExecFailure {
   notFound: boolean;
 }
 
-function execOnce(executable: string, args: string[], env: NodeJS.ProcessEnv, timeoutMs: number): Promise<string> {
-  return new Promise<string>((resolve, reject) => {
+interface ExecResult {
+  stdout: string;
+  stderr: string;
+}
+
+function execOnce(executable: string, args: string[], env: NodeJS.ProcessEnv, timeoutMs: number): Promise<ExecResult> {
+  return new Promise<ExecResult>((resolve, reject) => {
     execFile(executable, args, { timeout: timeoutMs, maxBuffer: 32 * 1024 * 1024, env }, (error, stdout, stderr) => {
       if (error) {
         const nodeError = error as NodeJS.ErrnoException & { killed?: boolean; code?: string | number };
@@ -52,7 +62,7 @@ function execOnce(executable: string, args: string[], env: NodeJS.ProcessEnv, ti
         reject(failure);
         return;
       }
-      resolve(stdout);
+      resolve({ stdout, stderr });
     });
   });
 }
@@ -83,7 +93,8 @@ export async function runBlacksmithRaw(args: string[], options: RunOptions = {})
     };
 
     try {
-      return await execOnce(executable, finalArgs, env, timeoutMs);
+      const { stdout, stderr } = await execOnce(executable, finalArgs, env, timeoutMs);
+      return options.allowStderrOutput && stdout.trim() === "" ? stderr : stdout;
     } catch (failure) {
       if (failure instanceof BlacksmithError || failure instanceof Error) throw failure;
       const { exitCode, stderr, killed, notFound } = failure as ExecFailure;

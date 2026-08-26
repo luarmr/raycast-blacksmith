@@ -42,6 +42,20 @@ export function formatCount(count: number | undefined): string {
   return new Intl.NumberFormat("en-US").format(Math.round(count));
 }
 
+/** Absolute local date-time, for detail panels where precision beats brevity. */
+export function formatTimestamp(iso: string | undefined): string {
+  if (!iso) return "—";
+  const time = Date.parse(iso);
+  if (!Number.isFinite(time)) return "—";
+  return new Date(time).toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 export function formatRelativeTime(iso: string | undefined): string {
   if (!iso) return "—";
   const time = Date.parse(iso);

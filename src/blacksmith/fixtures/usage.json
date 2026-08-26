@@ -1,13 +1,63 @@
 {
-  "total": {
+  "window": {
+    "start": "2026-08-19T04:40:17Z",
+    "end": "2026-08-26T04:40:17Z"
+  },
+  "installation": {
+    "installation_model_id": 1234,
+    "installation_name": "example-org"
+  },
+  "summary": {
     "jobs": 18240,
     "billable_minutes": 71230,
+    "billing_minutes": 71230,
     "runtime_minutes": 92412,
-    "estimated_cost": 8493
+    "cost_usd": 8493
   },
-  "breakdown": [
-    { "key": "example-org/backend", "jobs": 8100, "billable_minutes": 31240, "estimated_cost": 3124 },
-    { "key": "example-org/frontend", "jobs": 6200, "billable_minutes": 28410, "estimated_cost": 2841 },
-    { "key": "example-org/mobile", "jobs": 3940, "billable_minutes": 11580, "estimated_cost": 1302 }
-  ]
+  "daily": [
+    {
+      "date": "2026-08-25",
+      "jobs": 9120,
+      "billable_minutes": 35615,
+      "billing_minutes": 35615,
+      "runtime_minutes": 46206,
+      "cost_usd": 4246.5
+    },
+    {
+      "date": "2026-08-24",
+      "jobs": 9120,
+      "billable_minutes": 35615,
+      "billing_minutes": 35615,
+      "runtime_minutes": 46206,
+      "cost_usd": 4246.5
+    }
+  ],
+  "breakdowns": {
+    "repo": [
+      {
+        "repo": "example-org/backend",
+        "jobs": 8100,
+        "billable_minutes": 31240,
+        "billing_minutes": 31240,
+        "runtime_minutes": 40120,
+        "cost_usd": 3124
+      },
+      {
+        "repo": "example-org/frontend",
+        "jobs": 6200,
+        "billable_minutes": 28410,
+        "billing_minutes": 28410,
+        "runtime_minutes": 36890,
+        "cost_usd": 2841
+      },
+      {
+        "repo": "example-org/mobile",
+        "jobs": 3940,
+        "billable_minutes": 11580,
+        "billing_minutes": 11580,
+        "runtime_minutes": 15402,
+        "cost_usd": 1302
+      }
+    ]
+  }
 }

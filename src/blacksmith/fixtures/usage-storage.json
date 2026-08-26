@@ -1,13 +1,49 @@
 {
-  "total": {
-    "current_gb": 812.4,
-    "peak_gb": 1024.7,
-    "average_gb": 760.2,
-    "gb_hours": 547344,
-    "estimated_cost": 164
+  "window": {
+    "start": "2026-08-19T04:40:51Z",
+    "end": "2026-08-26T04:40:51Z"
   },
-  "breakdown": [
-    { "key": "example-org/backend", "current_gb": 420.1, "gb_hours": 302400, "estimated_cost": 91 },
-    { "key": "example-org/frontend", "current_gb": 392.3, "gb_hours": 244944, "estimated_cost": 73 }
-  ]
+  "installation": {
+    "installation_model_id": 1234,
+    "installation_name": "example-org"
+  },
+  "quota": {
+    "cache_allowance_gb": 500
+  },
+  "summary": {
+    "current_usage_gb": 812.4,
+    "current_usage_source": "ledger",
+    "peak_usage_gb": 1024.7,
+    "avg_usage_gb": 760.2,
+    "gb_hours": 547344,
+    "estimated_cost_usd": 164,
+    "billing_data_available": true
+  },
+  "daily": [
+    {
+      "date": "2026-08-25",
+      "avg_usage_gb": 760.2,
+      "peak_usage_gb": 1024.7,
+      "gb_hours": 273672,
+      "estimated_cost_usd": 82
+    }
+  ],
+  "breakdowns": {
+    "repo": [
+      {
+        "repo": "example-org/backend",
+        "avg_usage_gb": 420.1,
+        "peak_usage_gb": 560.3,
+        "gb_hours": 302400,
+        "estimated_cost_usd": 91
+      },
+      {
+        "repo": "example-org/frontend",
+        "avg_usage_gb": 392.3,
+        "peak_usage_gb": 464.4,
+        "gb_hours": 244944,
+        "estimated_cost_usd": 73
+      }
+    ]
+  }
 }

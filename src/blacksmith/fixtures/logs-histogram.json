@@ -1,8 +1,48 @@
 {
+  "installation": {
+    "installation_model_id": 1234,
+    "installation_name": "example-org"
+  },
   "buckets": [
-    { "start": "2026-08-19T00:00:00Z", "counts": { "error": 39, "warn": 120, "info": 8400 }, "total": 39 },
-    { "start": "2026-08-20T00:00:00Z", "counts": { "error": 44, "warn": 98, "info": 9100 }, "total": 44 },
-    { "start": "2026-08-21T00:00:00Z", "counts": { "error": 48, "warn": 130, "info": 8800 }, "total": 48 },
-    { "start": "2026-08-22T00:00:00Z", "counts": { "error": 182, "warn": 210, "info": 9300 }, "total": 182 }
-  ]
+    {
+      "start": "2026-08-19T00:00:00Z",
+      "end": "2026-08-20T00:00:00Z",
+      "log_count": 8559,
+      "error_count": 39,
+      "warn_count": 120,
+      "info_count": 8400,
+      "debug_count": 0
+    },
+    {
+      "start": "2026-08-20T00:00:00Z",
+      "end": "2026-08-21T00:00:00Z",
+      "log_count": 9242,
+      "error_count": 44,
+      "warn_count": 98,
+      "info_count": 9100,
+      "debug_count": 0
+    },
+    {
+      "start": "2026-08-21T00:00:00Z",
+      "end": "2026-08-22T00:00:00Z",
+      "log_count": 8978,
+      "error_count": 48,
+      "warn_count": 130,
+      "info_count": 8800,
+      "debug_count": 0
+    },
+    {
+      "start": "2026-08-22T00:00:00Z",
+      "end": "2026-08-23T00:00:00Z",
+      "log_count": 96692,
+      "error_count": 87182,
+      "warn_count": 210,
+      "info_count": 9300,
+      "debug_count": 0
+    }
+  ],
+  "meta": {
+    "total_count": 123471,
+    "total_by_level": { "debug": 0, "error": 87313, "info": 35600, "warn": 558 }
+  }
 }

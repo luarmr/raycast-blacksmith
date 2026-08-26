@@ -18,7 +18,13 @@ export function normalizeRunner(raw: Json): RunnerSku | undefined {
     memoryGb: num(raw, ["memory_gb", "memoryGb", "ram_gb", "memory", "ram"]),
     architecture: str(raw, ["architecture", "arch"]),
     os: str(raw, ["os", "operating_system", "platform"]),
-    costPerMinute: num(raw, ["cost_per_minute", "costPerMinute", "price_per_minute", "per_minute_cost"]),
+    costPerMinute: num(raw, [
+      "cost_per_minute",
+      "cost_per_minute_usd",
+      "costPerMinute",
+      "price_per_minute",
+      "per_minute_cost",
+    ]),
   };
 }
 

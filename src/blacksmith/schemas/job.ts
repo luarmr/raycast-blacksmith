@@ -49,7 +49,7 @@ export function normalizeJob(raw: Json): JobRun | undefined {
   return {
     jobId,
     jobName: str(raw, ["job_name", "jobName", "name", "job"]) ?? "Unnamed job",
-    repo: str(raw, ["repo", "repository", "repo_full_name", "repo_name"]),
+    repo: str(raw, ["repo", "repository", "repo_full_name", "repo_name", "repository_name", "repositoryName"]),
     workflow: str(raw, ["workflow", "workflow_name", "workflow_file"]),
     runnerLabel: str(raw, ["runner_label", "runnerLabel", "runner", "labels", "runner_sku"]),
     conclusion: normalizeConclusion(str(raw, ["conclusion", "status", "result"])),

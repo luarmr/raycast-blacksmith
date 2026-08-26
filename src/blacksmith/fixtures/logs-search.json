@@ -1,30 +1,45 @@
 {
-  "matches": [
+  "installation": {
+    "installation_model_id": 1234,
+    "installation_name": "example-org"
+  },
+  "logs": [
     {
-      "message": "Error: connect ECONNREFUSED 127.0.0.1:5432 — connection refused localhost:5432",
-      "repo": "example-org/api",
-      "workflow": "pr-tests.yml",
-      "job_name": "Web UI Tests",
-      "step_name": "Run tests",
-      "branch": "main",
+      "log_timestamp": "2026-08-24 17:28:11.222248",
+      "message": "\u001b[22m\u001b[39mError: connect ECONNREFUSED 127.0.0.1:5432 — connection refused localhost:5432",
       "level": "error",
-      "timestamp": "2026-08-24T17:28:11Z",
-      "job_id": 12345678,
-      "job_url": "https://github.com/example-org/api/actions/runs/111/job/12345678"
+      "log_line_number": 4811,
+      "record_name": "Run tests",
+      "record_id": "ee7cad0b-6052-4f65-877d-5599150c83e1",
+      "job_name": "Web UI Tests",
+      "repo": "example-org/api",
+      "workflow": "pr-tests",
+      "branch": "main",
+      "run_id": "111",
+      "sender": "octocat",
+      "job_id": "12345678"
     },
     {
+      "log_timestamp": "2026-08-24 16:02:47.100000",
       "message": "psql: error: connection refused",
-      "repo": "example-org/backend",
-      "workflow": "integration.yml",
-      "job_name": "Integration Tests",
-      "step_name": "Start database",
-      "branch": "pr-8421",
       "level": "error",
-      "timestamp": "2026-08-24T16:02:47Z",
-      "job_id": 12345900,
-      "job_url": "https://github.com/example-org/backend/actions/runs/119/job/12345900",
-      "pr": 8421
+      "log_line_number": 92,
+      "record_name": "Start database",
+      "record_id": "3c1f9d22-7a51-4a0c-9a2f-0f5c1c4b77aa",
+      "job_name": "Integration Tests",
+      "repo": "example-org/backend",
+      "workflow": "integration",
+      "branch": "pr-8421",
+      "run_id": "119",
+      "sender": "octocat",
+      "job_id": "12345900"
     }
   ],
-  "next_cursor": null
+  "returned_lines": 2,
+  "has_more": true,
+  "next_cursor": {
+    "cursor_timestamp": "2026-08-24 16:02:47.100000",
+    "cursor_record_id": "3c1f9d22-7a51-4a0c-9a2f-0f5c1c4b77aa",
+    "cursor_log_line_number": 92
+  }
 }

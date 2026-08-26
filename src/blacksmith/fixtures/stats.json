@@ -1,19 +1,32 @@
 {
-  "cpu": {
-    "percentiles": { "avg": 51, "p50": 48, "p90": 74, "p95": 82, "p99": 96 },
-    "timeseries": [
-      { "ts": "2026-08-24T17:21:30Z", "pct": 42 },
-      { "ts": "2026-08-24T17:22:00Z", "pct": 61 }
-    ]
-  },
-  "memory": {
-    "peak_gb": 11.2,
-    "peak_pct": 35,
-    "avg_pct": 22,
-    "timeseries": [
-      { "ts": "2026-08-24T17:21:30Z", "gb": 6.1 },
-      { "ts": "2026-08-24T17:22:00Z", "gb": 9.4 }
-    ]
-  },
-  "oom_events": []
+  "job_id": "12345678",
+  "vm_id": "blacksmith-scale3-example-8vcpu",
+  "host": "production-example-x8664",
+  "vm_metrics": {
+    "cpu": {
+      "aggregates": { "p50": 48, "p90": 74, "p95": 82, "p99": 96 },
+      "timeseries": [
+        { "timestamp": "2026-08-24T17:21:30Z", "value": 40 },
+        { "timestamp": "2026-08-24T17:22:00Z", "value": 60 }
+      ]
+    },
+    "memory": {
+      "total_phys": {
+        "timeseries": [
+          { "timestamp": "2026-08-24T17:21:30Z", "value": 8589934592 },
+          { "timestamp": "2026-08-24T17:22:00Z", "value": 8589934592 }
+        ]
+      },
+      "used": {
+        "timeseries": [
+          { "timestamp": "2026-08-24T17:21:30Z", "value": 2147483648 },
+          { "timestamp": "2026-08-24T17:22:00Z", "value": 4294967296 }
+        ]
+      }
+    },
+    "oom": {
+      "count": 0,
+      "events": []
+    }
+  }
 }

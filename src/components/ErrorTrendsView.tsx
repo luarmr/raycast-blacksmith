@@ -13,15 +13,15 @@ function bucketLabel(start: string): string {
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
-  if (date.toDateString() === today.toDateString()) return "Today";
-  if (date.toDateString() === yesterday.toDateString()) return "Yesterday";
-  // Sub-daily buckets keep the time; daily buckets show the weekday.
-  const sameDayBuckets = date.getHours() !== 0 || date.getMinutes() !== 0;
+  const timeLabel = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  if (date.toDateString() === today.toDateString()) return `Today, ${timeLabel}`;
+  if (date.toDateString() === yesterday.toDateString()) return `Yesterday, ${timeLabel}`;
   return date.toLocaleDateString(undefined, {
     weekday: "long",
     month: "short",
     day: "numeric",
-    ...(sameDayBuckets ? { hour: "numeric", minute: "2-digit" } : {}),
+    hour: "numeric",
+    minute: "2-digit",
   });
 }
 

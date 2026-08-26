@@ -1,15 +1,17 @@
 # Blacksmith for Raycast
 
-Inspect Blacksmith CI jobs, search logs, understand CI spend, and find runner right-sizing opportunities directly from Raycast.
+Inspect Blacksmith CI jobs, search logs, understand CI spend, and review cache usage directly from Raycast.
 
 **Find expensive CI. Understand why. Fix it faster.**
 
 ## Commands
 
-- **Optimize CI** — right-sizing recommendations with estimated savings, confidence, resource metrics, runner comparisons, and representative runs. Includes a Cost Overview drill-down: spend totals, breakdowns by repository/workflow/job/runner type/day, and sticky disk storage costs.
-- **CI Jobs** — browse recent job executions; drill into logs, workflow steps, CPU/memory performance, and slow tests; open the GitHub job.
-- **Search CI Logs** — organization-wide full-text log search using the full [Blacksmith query syntax](https://docs.blacksmith.sh/blacksmith-cli/observability) (`level:error`, `repo:org/repo`, `"connection refused"`, boolean composition, …). Includes an Error Trends drill-down with time-bucketed counts and spike detection.
-- **Cache** — read-only inspector for Actions/Bazel cache entries and sticky disks per repository (key, type, size, architecture, scope/region, last used).
+- **CI Jobs** — browse recent job executions and drill into logs, workflow steps, CPU/memory performance, and slow tests.
+- **CI Costs** — review spend totals, breakdowns by repository/workflow/job/runner type/day, and sticky disk storage costs.
+- **Search CI Logs** — organization-wide full-text log search using the [Blacksmith query syntax](https://docs.blacksmith.sh/blacksmith-cli/observability) (`level:error`, `repo:org/repo`, `"connection refused"`, boolean composition, …). Includes time-bucketed Error Trends and spike detection.
+- **Cache** — read-only inspector for Actions/Bazel cache entries and sticky disks per repository. Toggle a detail panel with `⌘⇧D` for the full key, version hash, size, architecture, scope/region, and exact created/last-used timestamps; the list pages as you scroll.
+
+The extension intentionally does not expose `jobs diagnose rightsize` as a root command. On large installations that endpoint can take tens of seconds or time out; CI Costs provides the fast usage and spend workflow without waiting for right-sizing analysis.
 
 ## Requirements
 
@@ -41,7 +43,7 @@ Requires Node ≥ 18.18 (the Raycast `ray` CLI uses newer stream APIs).
 The CLI is treated as an external API. All invocations flow through one abstraction:
 
 - `src/blacksmith/client.ts` — locates the executable, appends `--org` and `--format json`, enforces timeouts, and maps failures to typed errors (`src/blacksmith/errors.ts`).
-- `src/blacksmith/commands/` — typed wrappers (`listJobs`, `getRightsizeRecommendations`, `searchLogs`, …). UI code never sees CLI flag syntax.
+- `src/blacksmith/commands/` — typed wrappers (`listJobs`, `getUsage`, `searchLogs`, …). UI code never sees CLI flag syntax.
 - `src/blacksmith/schemas/` — defensive normalizers. The CLI auto-updates in the background, so parsers read from candidate key lists, tolerate unknown fields, and raise a compatibility error only when required data is missing.
 - `src/blacksmith/fixtures/` — sanitized JSON examples used by the unit tests; refresh them from real CLI output when available (see the README in that folder).
 

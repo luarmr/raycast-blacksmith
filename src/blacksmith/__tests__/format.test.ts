@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { jobsSince, usageSince } from "../periods";
-import { formatDuration, formatMemory, formatMoney, formatPercent } from "../../utils/format";
+import { formatDuration, formatMemory, formatMoney, formatPercent, formatTimestamp } from "../../utils/format";
 
 describe("formatDuration", () => {
   it("formats seconds, minutes, and hours", () => {
@@ -42,6 +42,20 @@ describe("formatPercent", () => {
   it("rounds and handles missing values", () => {
     expect(formatPercent(30.6)).toBe("31%");
     expect(formatPercent(undefined)).toBe("—");
+  });
+});
+
+describe("formatTimestamp", () => {
+  it("renders an absolute date and time", () => {
+    // Locale and zone are environment-dependent, so assert on the parts we control.
+    const formatted = formatTimestamp("2026-08-24T18:02:11Z");
+    expect(formatted).toContain("2026");
+    expect(formatted).not.toBe("—");
+  });
+
+  it("handles missing and unparseable values", () => {
+    expect(formatTimestamp(undefined)).toBe("—");
+    expect(formatTimestamp("not-a-date")).toBe("—");
   });
 });
 

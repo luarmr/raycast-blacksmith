@@ -1,4 +1,4 @@
-import { asRecord, Json, num, payloadArray, rec, str } from "./common";
+import { asRecord, breakdownRows, Json, num, rec, str } from "./common";
 
 export interface UsageTotals {
   jobs?: number;
@@ -24,16 +24,22 @@ function normalizeTotals(obj: Json | undefined): UsageTotals {
     jobs: num(obj, ["jobs", "job_count", "total_jobs"]),
     billableMinutes: num(obj, ["billable_minutes", "billableMinutes", "billing_minutes"]),
     runtimeMinutes: num(obj, ["runtime_minutes", "runtimeMinutes", "total_minutes"]),
-    estimatedCost: num(obj, ["estimated_cost", "estimatedCost", "cost", "total_cost"]),
+    estimatedCost: num(obj, [
+      "estimated_cost",
+      "estimated_cost_usd",
+      "cost_usd",
+      "estimatedCost",
+      "cost",
+      "total_cost",
+    ]),
   };
 }
 
 export function normalizeUsage(root: unknown): UsageReport {
   const record = asRecord(root) ?? {};
   const totalsSource = rec(record, ["total", "totals", "summary"]) ?? record;
-  const breakdownRows = payloadArray(record["breakdown"] ?? record["breakdowns"] ?? record["rows"] ?? [], []);
 
-  const breakdown: UsageBreakdownRow[] = breakdownRows
+  const breakdown: UsageBreakdownRow[] = breakdownRows(record, ["daily"])
     .map((row): UsageBreakdownRow | undefined => {
       const key =
         str(row, [
@@ -53,7 +59,7 @@ export function normalizeUsage(root: unknown): UsageReport {
         key,
         jobs: num(row, ["jobs", "job_count"]),
         billableMinutes: num(row, ["billable_minutes", "billableMinutes"]),
-        estimatedCost: num(row, ["estimated_cost", "estimatedCost", "cost"]),
+        estimatedCost: num(row, ["estimated_cost", "estimated_cost_usd", "cost_usd", "estimatedCost", "cost"]),
       };
     })
     .filter((row): row is UsageBreakdownRow => row !== undefined);

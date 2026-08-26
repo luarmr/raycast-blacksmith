@@ -1,7 +1,7 @@
 import { flagsToArgs, runBlacksmith } from "../client";
 import { LogPeriod } from "../periods";
 import { HistogramBucket, normalizeHistogram } from "../schemas/histogram";
-import { LogSearchPage, normalizeLogSearch } from "../schemas/log";
+import { LogCursor, LogSearchPage, normalizeLogSearch } from "../schemas/log";
 
 export interface LogSearchParams {
   org: string;
@@ -9,7 +9,7 @@ export interface LogSearchParams {
   query: string;
   since: LogPeriod;
   limit?: number;
-  cursor?: string;
+  cursor?: LogCursor;
 }
 
 export async function searchLogs(params: LogSearchParams): Promise<LogSearchPage> {
@@ -20,7 +20,10 @@ export async function searchLogs(params: LogSearchParams): Promise<LogSearchPage
       query: params.query,
       since: params.since,
       limit: params.limit,
-      cursor: params.cursor,
+      // The composite cursor is passed back one part per flag.
+      "cursor-timestamp": params.cursor?.timestamp,
+      "cursor-record-id": params.cursor?.recordId,
+      "cursor-line-number": params.cursor?.lineNumber,
     }),
   ];
   const root = await runBlacksmith(args, { org: params.org });

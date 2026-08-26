@@ -1,5 +1,6 @@
 import { flagsToArgs, runBlacksmith } from "../client";
 import { CacheEntry, normalizeCacheEntries, normalizeStickyDisks, StickyDisk } from "../schemas/cache";
+import { pageInfo } from "../schemas/common";
 
 /**
  * Read-only cache inspection. The CLI also exposes `cache delete`/`cache clear`
@@ -14,11 +15,18 @@ export interface CacheListParams {
   org: string;
   repo: string;
   search?: string;
+  /** 1-based, as the CLI expects. */
   page?: number;
   perPage?: number;
 }
 
-export async function listCacheEntries(params: CacheListParams): Promise<CacheEntry[]> {
+export interface Page<T> {
+  items: T[];
+  hasMore: boolean;
+  total?: number;
+}
+
+export async function listCacheEntries(params: CacheListParams): Promise<Page<CacheEntry>> {
   const args = [
     "cache",
     "list",
@@ -30,10 +38,10 @@ export async function listCacheEntries(params: CacheListParams): Promise<CacheEn
     }),
   ];
   const root = await runBlacksmith(args, { org: params.org });
-  return normalizeCacheEntries(root);
+  return { items: normalizeCacheEntries(root), ...pageInfo(root) };
 }
 
-export async function listStickyDisks(params: CacheListParams): Promise<StickyDisk[]> {
+export async function listStickyDisks(params: CacheListParams): Promise<Page<StickyDisk>> {
   const args = [
     "stickydisk",
     "list",
@@ -45,5 +53,5 @@ export async function listStickyDisks(params: CacheListParams): Promise<StickyDi
     }),
   ];
   const root = await runBlacksmith(args, { org: params.org });
-  return normalizeStickyDisks(root);
+  return { items: normalizeStickyDisks(root), ...pageInfo(root) };
 }

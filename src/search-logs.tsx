@@ -5,7 +5,7 @@ import { searchLogs } from "./blacksmith/commands/logs";
 import { QuerySyntaxError } from "./blacksmith/errors";
 import { DEFAULT_LOG_PERIOD, LOG_PERIODS, LogPeriod } from "./blacksmith/periods";
 import { JobRun } from "./blacksmith/schemas/job";
-import { LogMatch } from "./blacksmith/schemas/log";
+import { LogCursor, LogMatch, sameCursor } from "./blacksmith/schemas/log";
 import { ErrorTrendsView } from "./components/ErrorTrendsView";
 import { JobActions } from "./components/JobDetail";
 import { SetupGuard } from "./components/SetupView";
@@ -38,9 +38,12 @@ function SearchLogs({ org, initialQuery }: { org: string; initialQuery: string }
 
   const { data, isLoading, error, revalidate, pagination } = useCachedPromise(
     (orgSlug: string, searchQuery: string, window: LogPeriod) =>
-      async ({ cursor }: { page: number; cursor?: string }) => {
+      async ({ cursor }: { page: number; cursor?: LogCursor }) => {
         const page = await searchLogs({ org: orgSlug, query: searchQuery, since: window, limit: PAGE_SIZE, cursor });
-        return { data: page.matches, hasMore: Boolean(page.nextCursor), cursor: page.nextCursor };
+        // Some CLI builds ignore the cursor flags and keep replying with the
+        // first page. Stop paging rather than appending the same lines forever.
+        const advanced = page.nextCursor !== undefined && !sameCursor(cursor, page.nextCursor);
+        return { data: page.matches, hasMore: page.hasMore && advanced, cursor: page.nextCursor };
       },
     [org, trimmedQuery, since],
     { execute: trimmedQuery.length > 0, keepPreviousData: false },
@@ -176,7 +179,6 @@ function LogMatchItem({ org, match }: { org: string; match: LogMatch }) {
       actions={
         <ActionPanel>
           <Action.Push title="View Match" icon={Icon.Eye} target={<LogMatchDetail org={org} match={match} />} />
-          {match.jobUrl && <Action.OpenInBrowser title="Open GitHub Job" url={match.jobUrl} />}
           {job && <JobActions org={org} job={job} />}
           <Action.CopyToClipboard title="Copy Log Line" content={match.message} />
         </ActionPanel>
@@ -207,7 +209,6 @@ function LogMatchDetail({ org, match }: { org: string; match: LogMatch }) {
       }
       actions={
         <ActionPanel>
-          {match.jobUrl && <Action.OpenInBrowser title="Open GitHub Job" url={match.jobUrl} />}
           {job && <JobActions org={org} job={job} />}
           <Action.CopyToClipboard title="Copy Log Line" content={match.message} />
         </ActionPanel>

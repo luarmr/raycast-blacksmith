@@ -1,71 +1,35 @@
 import { spawn } from "node:child_process";
-import { runBlacksmith } from "./client";
+import { runBlacksmithRaw } from "./client";
 import { NotAuthenticatedError } from "./errors";
 import { resolveExecutable } from "./executable";
-import { asRecord, Json, str } from "./schemas/common";
-
-export interface Organization {
-  slug: string;
-  name: string;
-}
-
-export interface AuthStatus {
-  authenticated: boolean;
-  organizations: Organization[];
-}
-
-function normalizeOrganization(value: unknown): Organization | undefined {
-  if (typeof value === "string" && value !== "") return { slug: value, name: value };
-  const record = asRecord(value);
-  if (!record) return undefined;
-  const slug = str(record, ["slug", "org", "organization", "login", "id", "name"]);
-  if (!slug) return undefined;
-  return { slug, name: str(record, ["name", "display_name", "title"]) ?? slug };
-}
+import { AuthStatus, parseAuthStatus } from "./schemas/auth";
+import { Json } from "./schemas/common";
 
 /**
  * Run `blacksmith auth status` and normalize the result.
- * An unauthenticated CLI may either return a JSON payload saying so, or exit
- * non-zero — both are treated as "not authenticated" rather than errors.
+ *
+ * Unlike the data commands, `auth status` has no `--format` flag, prints a
+ * plain-text listing on stderr, and exits 0. Asking for JSON here would trip
+ * the client's unknown-flag fallback and disable `--format json` for every
+ * other command in the session.
+ *
+ * An unauthenticated CLI may either say so in its output or exit non-zero —
+ * both are treated as "not authenticated" rather than errors.
  */
 export async function getAuthStatus(): Promise<AuthStatus> {
-  let root: unknown;
   try {
-    root = await runBlacksmith(["auth", "status"], { timeoutMs: 15_000 });
+    const output = await runBlacksmithRaw(["auth", "status"], {
+      timeoutMs: 15_000,
+      json: false,
+      allowStderrOutput: true,
+    });
+    return parseAuthStatus(output);
   } catch (error) {
     if (error instanceof NotAuthenticatedError) {
       return { authenticated: false, organizations: [] };
     }
     throw error;
   }
-
-  const record = asRecord(root) ?? {};
-  const statusText = str(record, ["status", "state"])?.toLowerCase();
-  const authenticated =
-    record["authenticated"] === true ||
-    record["logged_in"] === true ||
-    statusText === "authenticated" ||
-    statusText === "logged_in" ||
-    // If the payload names an org/user, assume we're authenticated.
-    (record["authenticated"] === undefined &&
-      record["logged_in"] === undefined &&
-      Boolean(str(record, ["organization", "org", "user", "login", "email"])));
-
-  const organizations: Organization[] = [];
-  const rawOrgs = record["organizations"] ?? record["orgs"];
-  if (Array.isArray(rawOrgs)) {
-    for (const entry of rawOrgs) {
-      const org = normalizeOrganization(entry);
-      if (org) organizations.push(org);
-    }
-  }
-  // Single-org payload shapes.
-  if (organizations.length === 0) {
-    const single = normalizeOrganization(record["organization"] ?? record["org"]);
-    if (single) organizations.push(single);
-  }
-
-  return { authenticated, organizations };
 }
 
 /**
@@ -82,6 +46,8 @@ export async function launchLogin(): Promise<void> {
   });
   child.unref();
 }
+
+export type { AuthStatus, Organization } from "./schemas/auth";
 
 /** Re-export for consumers that need the raw shape. */
 export type { Json };

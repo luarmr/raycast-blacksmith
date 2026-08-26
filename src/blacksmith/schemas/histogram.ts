@@ -19,9 +19,9 @@ function extractCounts(raw: Json): Record<string, number> {
     }
     return counts;
   }
-  // Flat shape: level names as top-level numeric fields.
+  // Flat shape: level names as top-level numeric fields, bare or `_count`-suffixed.
   for (const level of KNOWN_LEVELS) {
-    const value = num(raw, [level]);
+    const value = num(raw, [level, `${level}_count`]);
     if (value !== undefined) counts[level === "warning" ? "warn" : level] = value;
   }
   return counts;
@@ -33,7 +33,9 @@ export function normalizeHistogram(root: unknown): HistogramBucket[] {
       const start = str(raw, ["start", "bucket_start", "bucket", "time", "ts", "timestamp", "date", "day"]);
       if (!start) return undefined;
       const counts = extractCounts(raw);
-      const total = num(raw, ["total", "count"]) ?? Object.values(counts).reduce((sum, value) => sum + value, 0);
+      const total =
+        num(raw, ["total", "count", "log_count", "total_count"]) ??
+        Object.values(counts).reduce((sum, value) => sum + value, 0);
       return { start, counts, total };
     })
     .filter((bucket): bucket is HistogramBucket => bucket !== undefined);
