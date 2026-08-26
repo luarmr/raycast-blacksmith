@@ -5,6 +5,7 @@ import { getRightsizeRecommendations } from "./blacksmith/commands/jobs";
 import { getUsage } from "./blacksmith/commands/usage";
 import { AnalysisPeriod, ANALYSIS_PERIODS, DEFAULT_ANALYSIS_PERIOD, periodLabel } from "./blacksmith/periods";
 import { RightsizeRecommendation } from "./blacksmith/schemas/rightsize";
+import { CostOverviewView } from "./components/CostOverviewView";
 import { RecommendationDetail, RepresentativeRunsView } from "./components/RecommendationDetail";
 import { RecommendationListItem } from "./components/RecommendationListItem";
 import { SetupGuard } from "./components/SetupView";
@@ -92,6 +93,12 @@ function OptimizeCi({ org }: { org: string }) {
 
   const filterActions = (
     <>
+      <Action.Push
+        title="View Cost Overview"
+        icon={Icon.BankNote}
+        shortcut={Keyboard.Shortcut.Common.OpenWith}
+        target={<CostOverviewView org={org} initialPeriod={period} />}
+      />
       <ActionPanel.Submenu title="Filter by Repository" icon={Icon.Folder} shortcut={{ modifiers: ["cmd"], key: "f" }}>
         <Action
           title="All Repositories"

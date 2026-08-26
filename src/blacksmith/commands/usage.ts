@@ -1,5 +1,6 @@
 import { flagsToArgs, runBlacksmith } from "../client";
 import { AnalysisPeriod, usageSince } from "../periods";
+import { normalizeStorage, StorageReport } from "../schemas/storage";
 import { normalizeUsage, UsageReport } from "../schemas/usage";
 
 export interface UsageParams {
@@ -26,4 +27,23 @@ export async function getUsage(params: UsageParams): Promise<UsageReport> {
   ];
   const root = await runBlacksmith(args, { org: params.org });
   return normalizeUsage(root);
+}
+
+export interface StorageUsageParams {
+  org: string;
+  period: AnalysisPeriod;
+  breakdownBy?: string;
+}
+
+export async function getStorageUsage(params: StorageUsageParams): Promise<StorageReport> {
+  const args = [
+    "usage",
+    "storage",
+    ...flagsToArgs({
+      since: usageSince(params.period),
+      "breakdown-by": params.breakdownBy,
+    }),
+  ];
+  const root = await runBlacksmith(args, { org: params.org });
+  return normalizeStorage(root);
 }

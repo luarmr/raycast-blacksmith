@@ -41,6 +41,21 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "cache",
+      "title": "Cache",
+      "subtitle": "Blacksmith",
+      "description": "Inspect Actions/Bazel cache entries and sticky disks per repository (read-only).",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "repository",
+          "placeholder": "Repository",
+          "type": "text",
+          "required": false
+        }
+      ]
     }
   ],
   "preferences": [

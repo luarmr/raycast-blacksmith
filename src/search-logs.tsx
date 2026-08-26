@@ -6,6 +6,7 @@ import { QuerySyntaxError } from "./blacksmith/errors";
 import { DEFAULT_LOG_PERIOD, LOG_PERIODS, LogPeriod } from "./blacksmith/periods";
 import { JobRun } from "./blacksmith/schemas/job";
 import { LogMatch } from "./blacksmith/schemas/log";
+import { ErrorTrendsView } from "./components/ErrorTrendsView";
 import { JobActions } from "./components/JobDetail";
 import { SetupGuard } from "./components/SetupView";
 import { useSetup } from "./hooks/useSetup";
@@ -48,6 +49,17 @@ function SearchLogs({ org, initialQuery }: { org: string; initialQuery: string }
   const matches: LogMatch[] = trimmedQuery.length > 0 ? (data ?? []) : [];
   const sinceLabel = LOG_PERIODS.find((entry) => entry.value === since)?.label ?? since;
 
+  const trendsAction = (
+    <Action.Push
+      title="View Error Trends"
+      icon={Icon.BarChart}
+      shortcut={{ modifiers: ["cmd", "shift"], key: "e" }}
+      target={
+        <ErrorTrendsView org={org} query={trimmedQuery.length > 0 ? trimmedQuery : "level:error"} initialSince="7d" />
+      }
+    />
+  );
+
   return (
     <List
       isLoading={trimmedQuery.length > 0 && isLoading}
@@ -66,21 +78,40 @@ function SearchLogs({ org, initialQuery }: { org: string; initialQuery: string }
       }
     >
       {trimmedQuery.length === 0 && (
-        <List.Section title="Query Examples">
-          {QUERY_EXAMPLES.map((example) => (
+        <>
+          <List.Section title="Analysis">
             <List.Item
-              key={example.query}
-              icon={Icon.MagnifyingGlass}
-              title={example.query}
-              subtitle={example.description}
+              icon={Icon.BarChart}
+              title="Error Trends"
+              subtitle="Time-bucketed error counts across all CI logs"
               actions={
                 <ActionPanel>
-                  <Action title="Use This Query" icon={Icon.ArrowRight} onAction={() => setQuery(example.query)} />
+                  <Action.Push
+                    title="View Error Trends"
+                    icon={Icon.BarChart}
+                    target={<ErrorTrendsView org={org} query="level:error" initialSince="7d" />}
+                  />
                 </ActionPanel>
               }
             />
-          ))}
-        </List.Section>
+          </List.Section>
+          <List.Section title="Query Examples">
+            {QUERY_EXAMPLES.map((example) => (
+              <List.Item
+                key={example.query}
+                icon={Icon.MagnifyingGlass}
+                title={example.query}
+                subtitle={example.description}
+                actions={
+                  <ActionPanel>
+                    <Action title="Use This Query" icon={Icon.ArrowRight} onAction={() => setQuery(example.query)} />
+                    {trendsAction}
+                  </ActionPanel>
+                }
+              />
+            ))}
+          </List.Section>
+        </>
       )}
 
       {trimmedQuery.length > 0 && error && (
@@ -109,6 +140,7 @@ function SearchLogs({ org, initialQuery }: { org: string; initialQuery: string }
           icon={Icon.MagnifyingGlass}
           title="No log matches found"
           description={`No matches for the ${sinceLabel.toLowerCase()}. Try a longer time window.`}
+          actions={<ActionPanel>{trendsAction}</ActionPanel>}
         />
       )}
     </List>

@@ -1,0 +1,13 @@
+{
+  "total": {
+    "current_gb": 812.4,
+    "peak_gb": 1024.7,
+    "average_gb": 760.2,
+    "gb_hours": 547344,
+    "estimated_cost": 164
+  },
+  "breakdown": [
+    { "key": "example-org/backend", "current_gb": 420.1, "gb_hours": 302400, "estimated_cost": 91 },
+    { "key": "example-org/frontend", "current_gb": 392.3, "gb_hours": 244944, "estimated_cost": 73 }
+  ]
+}

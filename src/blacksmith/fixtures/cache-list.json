@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "type": "actions",
+      "key": "node-modules-a1b2c3",
+      "version": "f00dfeed",
+      "size_mb": 412.3,
+      "arch": "amd64",
+      "scope": "main",
+      "transparent": false,
+      "last_used_at": "2026-08-24T18:02:11Z"
+    },
+    {
+      "type": "actions",
+      "key": "setup-go-1.25-linux-x64",
+      "version": "cafebabe",
+      "size_mb": 88.1,
+      "arch": "amd64",
+      "transparent": true,
+      "last_used_at": "2026-08-24T14:40:03Z"
+    },
+    {
+      "type": "bazel",
+      "key": "bazel",
+      "version": "3",
+      "size_bytes": 10737418240,
+      "arch": "amd64",
+      "transparent": false,
+      "last_used_at": "2026-08-24T11:19:45Z"
+    }
+  ]
+}

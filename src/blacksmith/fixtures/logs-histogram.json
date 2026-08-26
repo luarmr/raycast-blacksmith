@@ -1,0 +1,8 @@
+{
+  "buckets": [
+    { "start": "2026-08-19T00:00:00Z", "counts": { "error": 39, "warn": 120, "info": 8400 }, "total": 39 },
+    { "start": "2026-08-20T00:00:00Z", "counts": { "error": 44, "warn": 98, "info": 9100 }, "total": 44 },
+    { "start": "2026-08-21T00:00:00Z", "counts": { "error": 48, "warn": 130, "info": 8800 }, "total": 48 },
+    { "start": "2026-08-22T00:00:00Z", "counts": { "error": 182, "warn": 210, "info": 9300 }, "total": 182 }
+  ]
+}

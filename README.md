@@ -6,9 +6,10 @@ Inspect Blacksmith CI jobs, search logs, understand CI spend, and find runner ri
 
 ## Commands
 
-- **Optimize CI** — right-sizing recommendations with estimated savings, confidence, resource metrics, runner comparisons, and representative runs.
+- **Optimize CI** — right-sizing recommendations with estimated savings, confidence, resource metrics, runner comparisons, and representative runs. Includes a Cost Overview drill-down: spend totals, breakdowns by repository/workflow/job/runner type/day, and sticky disk storage costs.
 - **CI Jobs** — browse recent job executions; drill into logs, workflow steps, CPU/memory performance, and slow tests; open the GitHub job.
-- **Search CI Logs** — organization-wide full-text log search using the full [Blacksmith query syntax](https://docs.blacksmith.sh/blacksmith-cli/observability) (`level:error`, `repo:org/repo`, `"connection refused"`, boolean composition, …).
+- **Search CI Logs** — organization-wide full-text log search using the full [Blacksmith query syntax](https://docs.blacksmith.sh/blacksmith-cli/observability) (`level:error`, `repo:org/repo`, `"connection refused"`, boolean composition, …). Includes an Error Trends drill-down with time-bucketed counts and spike detection.
+- **Cache** — read-only inspector for Actions/Bazel cache entries and sticky disks per repository (key, type, size, architecture, scope/region, last used).
 
 ## Requirements
 

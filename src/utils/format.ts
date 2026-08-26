@@ -26,6 +26,12 @@ export function formatMemory(gigabytes: number | undefined): string {
   return `${Math.round(gigabytes * 1024)} MB`;
 }
 
+export function formatSizeMb(megabytes: number | undefined): string {
+  if (megabytes === undefined || !Number.isFinite(megabytes)) return "—";
+  if (megabytes >= 1024) return `${Number((megabytes / 1024).toFixed(1))} GB`;
+  return `${Math.round(megabytes)} MB`;
+}
+
 export function formatPercent(pct: number | undefined): string {
   if (pct === undefined || !Number.isFinite(pct)) return "—";
   return `${Math.round(pct)}%`;

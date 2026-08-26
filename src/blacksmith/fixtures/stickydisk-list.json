@@ -1,0 +1,20 @@
+{
+  "disks": [
+    {
+      "key": "example-org/api",
+      "type": "dockerfile",
+      "size_mb": 8192.0,
+      "arch": "amd64",
+      "region": "us-east-1",
+      "last_used_at": "2026-08-24T18:02:11Z"
+    },
+    {
+      "key": "example-org/api-bazel-cache",
+      "type": "stickydisk",
+      "size_mb": 4096.0,
+      "arch": "arm64",
+      "region": "us-east-1",
+      "last_used_at": "2026-08-24T14:40:03Z"
+    }
+  ]
+}
