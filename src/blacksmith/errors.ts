@@ -78,6 +78,27 @@ export class CliExecutionError extends BlacksmithError {
 }
 
 /**
+ * Extract the offending flag name when the CLI rejects an argument.
+ * Covers the phrasings of common CLI frameworks (cobra, clap, getopt, …).
+ */
+export function detectUnknownFlag(stderr: string): string | undefined {
+  const patterns = [
+    /unknown flag[:\s]+['"]?(--[\w-]+)/i,
+    /flag provided but not defined[:\s]+['"]?(--[\w-]+)/i,
+    /unexpected argument\s+['"]?(--[\w-]+)/i,
+    /unrecognized (?:option|flag|argument)[:\s]+['"]?(--[\w-]+)/i,
+    /invalid (?:option|flag)[:\s]+['"]?(--[\w-]+)/i,
+    /(--[\w-]+)[^\n]{0,40}\bis not (?:recognized|a valid|supported)/i,
+    /(--[\w-]+)[^\n]{0,40}\b(?:unknown|unrecognized|not recognized)/i,
+  ];
+  for (const pattern of patterns) {
+    const match = stderr.match(pattern);
+    if (match) return match[1];
+  }
+  return undefined;
+}
+
+/**
  * Map a raw CLI failure (exit code + stderr) to the most specific typed error.
  * Matching is intentionally loose because stderr wording may change between
  * auto-updated CLI versions.

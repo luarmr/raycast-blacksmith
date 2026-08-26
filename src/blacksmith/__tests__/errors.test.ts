@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classifyCliFailure,
   CliExecutionError,
+  detectUnknownFlag,
   NetworkError,
   NotAuthenticatedError,
   OrganizationAccessError,
@@ -39,5 +40,29 @@ describe("classifyCliFailure", () => {
     const error = classifyCliFailure(2, "something odd happened\nmore detail");
     expect(error).toBeInstanceOf(CliExecutionError);
     expect(error.message).toBe("something odd happened");
+  });
+});
+
+describe("detectUnknownFlag", () => {
+  it("detects cobra-style unknown flag errors", () => {
+    expect(detectUnknownFlag("Error: unknown flag: --format")).toBe("--format");
+  });
+
+  it("detects go flag package errors", () => {
+    expect(detectUnknownFlag("flag provided but not defined: --format")).toBe("--format");
+  });
+
+  it("detects clap-style unexpected argument errors", () => {
+    expect(detectUnknownFlag("error: unexpected argument '--format' found")).toBe("--format");
+  });
+
+  it("detects 'is not recognized' phrasings", () => {
+    expect(detectUnknownFlag("--format is not recognized")).toBe("--format");
+    expect(detectUnknownFlag("the option --org is not supported")).toBe("--org");
+  });
+
+  it("returns undefined for unrelated errors", () => {
+    expect(detectUnknownFlag("connection refused")).toBeUndefined();
+    expect(detectUnknownFlag("organization not found")).toBeUndefined();
   });
 });
